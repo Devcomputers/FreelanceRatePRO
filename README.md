@@ -7,3 +7,6 @@ Alternatively upload all files (including hidden .github folder) to a GitHub rep
 Testing: default plan should show 1196 annual billable hours, 99555.56 revenue and 83.24 hourly rate. Test zero tax, zero reserve, invalid hours, scenario save/restore, CSV, Print to PDF, theme and restart persistence. Currency labels do not convert values. Calculate & save before switching sections or exporting. Quotes and forecasts are session-only, not saved. Tax model is simplified.
 
 Store submission: reserve product name; obtain Partner Center identity; create signed MSIX or appropriate Store installer; test on Windows and complete certification. No identity or signing credentials supplied. No trial licensing implemented. Build has not been executed in the authoring environment (Linux without .NET SDK).
+
+
+Studio v1.1: replaces vertical navigation with horizontal command bar, adds overview workspace and ten embedded user-supplied illustrations. Expenses and reports shortcuts open the rate planner (not separate modules). Existing calculations and local data format retained. Native splash and multi-resolution icon included. Windows build/test still required. Upload Assets folder alongside source files. Keep your existing working build.yml; do not add a duplicate workflow if one already exists.
