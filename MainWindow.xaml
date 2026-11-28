@@ -10,6 +10,6 @@
  <StackPanel Orientation="Horizontal"><Image Source="Assets/App.ico" Width="36" Height="36" Margin="0,0,12,0"/><StackPanel VerticalAlignment="Center"><TextBlock Text="Freelance Rate PRO" Foreground="White" FontSize="21" FontWeight="SemiBold"/><TextBlock Text="P R I C I N G   S T U D I O" Foreground="#8EDDD4" FontSize="10"/></StackPanel></StackPanel>
  </DockPanel></Border>
  <Border DockPanel.Dock="Top" Background="#10394A" Padding="14,3,14,0"><ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"><StackPanel x:Name="Navigation" Orientation="Horizontal"/></ScrollViewer></Border>
- <Border DockPanel.Dock="Bottom" Background="#082737" Padding="18,5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="LOCAL WORKSPACE  •  v1.2" Foreground="#8EDDD4" FontSize="11"/><TextBlock x:Name="Status" Foreground="#E1EFF2" Text="Ready"/></DockPanel></Border>
- <ScrollViewer x:Name="WorkspaceScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Page" Margin="20,10,20,12" MaxWidth="1500"/></ScrollViewer>
+ <Border DockPanel.Dock="Bottom" Background="#082737" Padding="18,5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="LOCAL WORKSPACE  •  v1.3" Foreground="#8EDDD4" FontSize="11"/><TextBlock x:Name="Status" Foreground="#E1EFF2" Text="Ready"/></DockPanel></Border>
+ <ScrollViewer x:Name="WorkspaceScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Page" Margin="20,10,20,12"/></ScrollViewer>
 </DockPanel></Window>

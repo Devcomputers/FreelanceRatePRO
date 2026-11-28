@@ -14,3 +14,6 @@ Studio v1.1: replaces vertical navigation with horizontal command bar, adds over
 
 ## v1.2 compact overview
 Reduced banner and header, compact metrics and responsive 4/3/2-column workspace tiles. All existing assets and calculation code retained. Windows visual testing required.
+
+## v1.3 Responsive Edition
+Overview uses viewport height and width, adaptive 2–4 columns and a minimum height fallback for scrolling. Existing data location and calculation engine unchanged. Windows build and visual testing required.
