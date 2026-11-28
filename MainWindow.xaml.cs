@@ -22,8 +22,35 @@ public partial class MainWindow : Window {
  StackPanel Card(Panel parent){var p=new StackPanel();parent.Children.Add(new Border{Background=Brush(dark?"#203346":"#FFFFFF"),BorderBrush=Brush(dark?"#34495C":"#E0E6ED"),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(4),Padding=new Thickness(20),Margin=new Thickness(0,0,0,14),Child=p});return p;}
  Image Art(string name,double height){return new Image{Source=new BitmapImage(new Uri("pack://application:,,,/Assets/"+name+".png")),Height=height,Stretch=Stretch.Uniform,Margin=new Thickness(8,0,8,0)};}
  void Heading(string title,string sub){var strip=new DockPanel{Margin=new Thickness(0,0,0,18)};var art=Art(title switch{"Rate planner"=>"Rate","Project quote"=>"Quote","Income forecast"=>"Forecast","Sensitivity analysis"=>"Compare","Saved scenarios"=>"Privacy",_=>"Logo"},88);DockPanel.SetDock(art,Dock.Right);strip.Children.Add(art);var t=new StackPanel{VerticalAlignment=VerticalAlignment.Center};t.Children.Add(Text("WORKSPACE  /  "+title.ToUpperInvariant(),11,true));t.Children.Add(Text(title,32,true));t.Children.Add(Text(sub,14));strip.Children.Add(t);Page.Children.Add(strip);}
- void Overview(){var banner=Art("Banner",220);banner.HorizontalAlignment=HorizontalAlignment.Center;Page.Children.Add(banner);var r=RateEngine.Calculate(plan);var metrics=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Margin=new Thickness(0,18,0,4)};Page.Children.Add(metrics);foreach(var item in new[]{("Recommended hourly rate",Money(r.Rate)),("Monthly revenue target",Money(r.Revenue/12)),("Annual billable hours",r.Billable.ToString("N1"))}){var c=Card(metrics);Metric(c,item.Item1,item.Item2);}
- Page.Children.Add(Text("Your pricing workspace",23,true));var tiles=new System.Windows.Controls.Primitives.UniformGrid{Columns=3};Page.Children.Add(tiles);foreach(var item in new[]{("Rate planner","Rate","Set your sustainable hourly rate."),("Project quote","Quote","Price client projects with confidence."),("Income forecast","Forecast","Plan the next twelve months."),("Business expenses","Expenses","Review costs and revenue allocation."),("Sensitivity analysis","Compare","Explore tax and utilization scenarios."),("Saved scenarios","Privacy","Manage locally saved plans."),("Reports & exports","Reports","Export or print your financial plan."),("Settings & help","Logo","Manage your workspace and backups.")}){var c=Card(tiles);c.Children.Add(Art(item.Item2,112));c.Children.Add(Text(item.Item1,18,true));c.Children.Add(Text(item.Item3,13));c.Children.Add(Button("Open workspace →",()=>Show(item.Item2 is "Expenses" or "Reports"?"Rate planner":item.Item1)));}}
+ void Overview(){
+ var hero=new Grid{Margin=new Thickness(0,0,0,10),Height=112};
+ hero.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
+ hero.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1.15,GridUnitType.Star)});
+ var heroText=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(16,0,10,0)};
+ heroText.Children.Add(Text("PRICING STUDIO",11,true));
+ heroText.Children.Add(Text("Plan your next move",25,true));
+ heroText.Children.Add(Text("Pricing, projects and income in one workspace.",13));
+ hero.Children.Add(heroText);
+ var banner=Art("Banner",112);banner.Margin=new Thickness(0);Grid.SetColumn(banner,1);hero.Children.Add(banner);
+ Page.Children.Add(hero);
+ var r=RateEngine.Calculate(plan);
+ var metrics=new System.Windows.Controls.Primitives.UniformGrid{Columns=3,Margin=new Thickness(0,0,0,10)};Page.Children.Add(metrics);
+ foreach(var item in new[]{("Recommended hourly rate",Money(r.Rate)),("Monthly revenue target",Money(r.Revenue/12)),("Annual billable hours",r.Billable.ToString("N1"))}){
+ var c=new StackPanel();metrics.Children.Add(new Border{Background=Brush(dark?"#203346":"#FFFFFF"),BorderBrush=Brush(dark?"#34495C":"#DCE5EA"),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8),Padding=new Thickness(13,8,13,6),Margin=new Thickness(4),Child=c});
+ var label=Text(item.Item1,12);label.Margin=new Thickness(0,0,0,3);c.Children.Add(label);var value=Text(item.Item2,23,true);value.Margin=new Thickness(0);c.Children.Add(value);}
+ var heading=Text("Your pricing workspace",19,true);heading.Margin=new Thickness(4,0,0,5);Page.Children.Add(heading);
+ var tiles=new System.Windows.Controls.Primitives.UniformGrid{Columns=4};Page.Children.Add(tiles);
+ foreach(var item in new[]{("Rate planner","Rate","Set your hourly rate."),("Project quote","Quote","Price client projects."),("Income forecast","Forecast","Plan the next 12 months."),("Business expenses","Expenses","Review operating costs."),("Sensitivity analysis","Compare","Explore rate assumptions."),("Saved scenarios","Privacy","Manage saved plans."),("Reports & exports","Reports","Export or print your plan."),("Settings & help","Logo","Preferences and backups.")}){
+ var content=new Grid();content.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(65)});content.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1,GridUnitType.Star)});
+ var art=Art(item.Item2,62);art.Margin=new Thickness(0,0,6,0);content.Children.Add(art);
+ var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center};Grid.SetColumn(labels,1);content.Children.Add(labels);
+ var title=Text(item.Item1,15,true);title.Margin=new Thickness(0,0,0,4);labels.Children.Add(title);var desc=Text(item.Item3,12);desc.Margin=new Thickness(0,0,0,6);labels.Children.Add(desc);
+ var open=Text("Open workspace  →",12,true);open.Foreground=Brush(dark?"#8EDDD4":"#086E75");open.Margin=new Thickness(0);labels.Children.Add(open);
+ var button=Button("",()=>Show(item.Item2 is "Expenses" or "Reports"?"Rate planner":item.Item1));button.Content=content;button.Background=Brush(dark?"#203346":"#FFFFFF");button.Margin=new Thickness(4);button.Padding=new Thickness(11,10,11,10);button.HorizontalContentAlignment=HorizontalAlignment.Stretch;button.MinHeight=112;button.BorderBrush=Brush(dark?"#34495C":"#DCE5EA");button.BorderThickness=new Thickness(1);tiles.Children.Add(button);
+ }
+ // Reflow the overview on narrower windows without changing other workspaces.
+ tiles.SizeChanged+=(_,_)=>{int columns=tiles.ActualWidth>=1000?4:tiles.ActualWidth>=740?3:2;if(tiles.Columns!=columns)tiles.Columns=columns;};
+ }
  void Field(Panel p,string name,double value,string hint=""){p.Children.Add(Text(name,13,true));var t=new TextBox{Text=value.ToString(CultureInfo.CurrentCulture),Margin=new Thickness(0,0,0,5)};fields[name]=t;p.Children.Add(t);if(hint!="")p.Children.Add(Text(hint,12));else t.Margin=new Thickness(0,0,0,14);}
  double Get(string name){if(!double.TryParse(fields[name].Text,NumberStyles.Float|NumberStyles.AllowThousands,CultureInfo.CurrentCulture,out var v)||!double.IsFinite(v))throw new ArgumentException("Invalid value: "+name);return v;}
  void Metric(Panel p,string label,string value){p.Children.Add(Text(label,13));p.Children.Add(Text(value,27,true));}

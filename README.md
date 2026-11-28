@@ -10,3 +10,7 @@ Store submission: reserve product name; obtain Partner Center identity; create s
 
 
 Studio v1.1: replaces vertical navigation with horizontal command bar, adds overview workspace and ten embedded user-supplied illustrations. Expenses and reports shortcuts open the rate planner (not separate modules). Existing calculations and local data format retained. Native splash and multi-resolution icon included. Windows build/test still required. Upload Assets folder alongside source files. Keep your existing working build.yml; do not add a duplicate workflow if one already exists.
+
+
+## v1.2 compact overview
+Reduced banner and header, compact metrics and responsive 4/3/2-column workspace tiles. All existing assets and calculation code retained. Windows visual testing required.
